@@ -2,3 +2,7 @@
 database.sqlite*
 .env
 dev.log
+
+# The Inertia comparison app ignores these itself; listed here so `topcoat dev` skips them.
+/inertia/node_modules
+/inertia/target
