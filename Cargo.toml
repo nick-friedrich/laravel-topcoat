@@ -1,0 +1,19 @@
+[package]
+name = "laravel-topcoat"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.99"
+publish = false
+
+[dependencies]
+laravel-rust = { version = "0.1.0", features = ["database-sqlite"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
+topcoat = { version = "0.12.1", default-features = false, features = ["asset", "discover", "router", "runtime", "serve", "tower", "view"] }
+
+[profile.dev]
+debug = "line-tables-only"
+
+[profile.dev.package."*"]
+debug = false
