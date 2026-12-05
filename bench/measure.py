@@ -15,8 +15,8 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 RESULTS = HERE / "results"
-TOPCOAT = Path("/Users/nick/projects/laravel-topcoat")
-INERTIA = Path("/Users/nick/projects/chirper-inertia")
+TOPCOAT = HERE.parent
+INERTIA = HERE.parent / "inertia"
 COOLDOWN = 60
 
 # Same session driver for both (Laravel's default). The Inertia starter would use the database.
@@ -269,7 +269,7 @@ def count(paths):
     total, per = 0, {}
     for p in paths:
         n = sum(1 for line in p.read_text().splitlines() if line.strip())
-        per[str(p)] = n
+        per[str(p.relative_to(HERE.parent))] = n
         total += n
     return total, per
 

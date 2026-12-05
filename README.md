@@ -11,3 +11,9 @@
 Run once: `cargo run -- migrate` and `cargo run -- key:generate`. Then `topcoat dev`
 (Topcoat CLI 0.12.1) and open http://127.0.0.1:3000. Users: `ferris@example.com` and
 `taylor@example.com`, password `password`.
+
+## Compared with Inertia + React
+
+[`inertia/`](inertia) is the same Chirper built with Laravel's official Rust starter (Inertia,
+React, TypeScript, Tailwind, Vite). [`bench/`](bench) measures both: JavaScript sent, RAM
+(with and without Node for server rendering), requests per second, build times and lines of code.
