@@ -1,0 +1,28 @@
+@import 'tailwindcss';
+
+@source '../js';
+
+@source not '../../src';
+@source not '../../storage';
+@source not '../../target';
+
+/* Same styles as the Topcoat version. */
+body { margin: 0; background: #0f1115; color: #e8e6e3; font: 16px/1.5 system-ui, sans-serif; }
+main { max-width: 640px; margin: 0 auto; padding: 48px 20px; }
+h1 { margin: 0; font-size: 40px; color: #ff6a3d; }
+.sub { margin: 4px 0 24px; color: #9aa0a6; }
+.composer { background: #181b21; border: 1px solid #2a2f37; border-radius: 14px; padding: 16px; }
+input, textarea { width: 100%; box-sizing: border-box; background: #0f1115; color: inherit; border: 1px solid #2a2f37; border-radius: 8px; padding: 10px; font: inherit; }
+textarea { height: 90px; margin-top: 8px; resize: none; }
+.row { display: flex; align-items: center; gap: 12px; margin-top: 10px; }
+.count { color: #9aa0a6; font-variant-numeric: tabular-nums; }
+.error { flex: 1; color: #ff6b6b; font-size: 14px; }
+button { background: #ff6a3d; color: #fff; border: 0; border-radius: 999px; padding: 8px 20px; font-weight: 700; cursor: pointer; }
+.feed { list-style: none; padding: 0; margin-top: 24px; }
+.feed li { border-bottom: 1px solid #2a2f37; padding: 12px 4px; }
+.feed b { color: #ff9b7a; }
+.feed p { margin: 4px 0 0; }
+.composer input + input { margin-top: 8px; }
+.who { flex: 1; color: #9aa0a6; }
+.who b { color: #e8e6e3; }
+button.ghost { background: transparent; border: 1px solid #2a2f37; color: #9aa0a6; }
