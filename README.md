@@ -1,6 +1,6 @@
 # Laravel Rust + Topcoat in one binary (prototype, 2026-12-05)
 
-- `src/backend`: Laravel Rust 0.1: users with session login, models, migrations, validation,
+- `src/backend`: Laravel Rust 0.2: users with session login, models, migrations, validation,
   a read-only JSON API under `/api`.
 - `src/web`: Topcoat 0.12.1 pages, shards and procedures (browser code is Rust compiled to JS).
 - `src/bridge.rs`: Laravel serves every request. Its `web` fallback route (after session, CSRF and
