@@ -1,0 +1,16 @@
+{
+  "topcoat": {
+    "binary": 39277776,
+    "binary_stripped": 29718992,
+    "assets": 53248
+  },
+  "inertia": {
+    "binary": 36205200,
+    "binary_stripped": 27522768,
+    "public_build": 376832,
+    "ssr_bundle": 32768,
+    "node_modules": 344551424,
+    "node_binary": 132848,
+    "node_version": "v26.14.0"
+  }
+}
