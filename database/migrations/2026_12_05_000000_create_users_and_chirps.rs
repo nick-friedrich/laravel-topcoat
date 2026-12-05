@@ -2,9 +2,12 @@ use laravel::db::AnyTransaction;
 
 pub async fn migrate(tx: &mut AnyTransaction<'_>) -> laravel::Result<()> {
     tx.schema()
-        .create("authors", |table| {
+        .create("users", |table| {
             table.id();
-            table.string("username");
+            table.string("name");
+            table.string("email").unique();
+            table.string("password");
+            table.remember_token();
             table.timestamps();
         })
         .await?;
@@ -13,7 +16,7 @@ pub async fn migrate(tx: &mut AnyTransaction<'_>) -> laravel::Result<()> {
         .create("chirps", |table| {
             table.id();
             table.string("text");
-            table.foreign_id("author_id").constrained();
+            table.foreign_id("user_id").constrained();
             table.timestamps();
         })
         .await

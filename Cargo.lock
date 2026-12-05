@@ -2406,11 +2406,13 @@ dependencies = [
 name = "laravel-topcoat"
 version = "0.1.0"
 dependencies = [
+ "http",
  "laravel-rust",
  "serde",
  "serde_json",
  "tokio",
  "topcoat",
+ "tower",
 ]
 
 [[package]]

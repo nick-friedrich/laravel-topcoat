@@ -1,9 +1,13 @@
 # Laravel Rust + Topcoat in one binary (prototype, 2026-12-05)
 
-- `src/backend`: Laravel Rust 0.1 (models, migrations, validation, JSON API under `/api`).
-- `src/web`: Topcoat 0.12.1 pages. Laravel's axum router is mounted with
-  `TowerRoute::any("/api/{*rest}", app.clone().into_router())`; Topcoat handlers call
-  Laravel models through `Application::scope`.
+- `src/backend`: Laravel Rust 0.1: users with session login, models, migrations, validation,
+  a read-only JSON API under `/api`.
+- `src/web`: Topcoat 0.12.1 pages, shards and procedures (browser code is Rust compiled to JS).
+- `src/bridge.rs`: Laravel serves every request. Its `web` fallback route (after session, CSRF and
+  auth middleware) attaches Laravel's `Auth<User>` to the request and hands it to Topcoat's
+  `TowerService`. Topcoat handlers call `bridge::auth(cx)` to read the user, log in and log out,
+  and use Laravel models directly.
 
-Run: `cargo run -- migrate` once, then `topcoat dev` (Topcoat CLI 0.12.1) and open http://127.0.0.1:3000.
-Any other argument goes to Laravel's console, e.g. `cargo run -- route:list`.
+Run once: `cargo run -- migrate` and `cargo run -- key:generate`. Then `topcoat dev`
+(Topcoat CLI 0.12.1) and open http://127.0.0.1:3000. Users: `ferris@example.com` and
+`taylor@example.com`, password `password`.

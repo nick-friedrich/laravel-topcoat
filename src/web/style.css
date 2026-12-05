@@ -13,3 +13,7 @@ button { background: #ff6a3d; color: #fff; border: 0; border-radius: 999px; padd
 .feed li { border-bottom: 1px solid #2a2f37; padding: 12px 4px; }
 .feed b { color: #ff9b7a; }
 .feed p { margin: 4px 0 0; }
+.composer input + input { margin-top: 8px; }
+.who { flex: 1; color: #9aa0a6; }
+.who b { color: #e8e6e3; }
+button.ghost { background: transparent; border: 1px solid #2a2f37; color: #9aa0a6; }
