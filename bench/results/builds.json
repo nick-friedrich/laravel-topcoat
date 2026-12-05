@@ -1,0 +1,40 @@
+{
+  "clean_release": {
+    "topcoat": [
+      {
+        "cargo": 96.13,
+        "frontend": 0.63,
+        "total": 96.76
+      },
+      {
+        "cargo": 95.24,
+        "frontend": 0.63,
+        "total": 95.87
+      }
+    ],
+    "inertia": [
+      {
+        "cargo": 83.68,
+        "frontend": 0.81,
+        "total": 84.49
+      },
+      {
+        "cargo": 84.93,
+        "frontend": 0.84,
+        "total": 85.77
+      }
+    ]
+  },
+  "page_edit_rebuild_s": {
+    "topcoat": [
+      2.71,
+      2.76,
+      2.66
+    ],
+    "inertia": [
+      0.89,
+      0.74,
+      0.73
+    ]
+  }
+}

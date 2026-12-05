@@ -1,0 +1,125 @@
+{
+  "topcoat": {
+    "idle_rss": {
+      "app": 20856832
+    },
+    "warm_rss": {
+      "app": 21692416
+    },
+    "load": {
+      "req_per_s": 22540.6,
+      "p50_ms": 2.07,
+      "p95_ms": 3.54,
+      "checks_passed": 450857,
+      "checks_failed": 0,
+      "peak_rss": {
+        "app": 32309248
+      }
+    },
+    "feed_in_first_html": true,
+    "browser": {
+      "files": {
+        "/_topcoat/assets/topcoat-f8e40bad0d18978e.js": {
+          "raw": 48582,
+          "gzip": 15154
+        }
+      },
+      "inline_js": 0,
+      "js_raw": 48582,
+      "js_gzip": 15154,
+      "external_css_raw": 0,
+      "html": 5167
+    }
+  },
+  "inertia_csr": {
+    "idle_rss": {
+      "app": 27607040
+    },
+    "warm_rss": {
+      "app": 28835840
+    },
+    "load": {
+      "req_per_s": 26160.1,
+      "p50_ms": 1.75,
+      "p95_ms": 2.76,
+      "checks_passed": 523242,
+      "checks_failed": 0,
+      "peak_rss": {
+        "app": 56246272
+      }
+    },
+    "feed_in_first_html": false,
+    "browser": {
+      "files": {
+        "/build/assets/Chirps-CFpQL7yB.js": {
+          "raw": 1892,
+          "gzip": 708
+        },
+        "/build/assets/app-QlWn2vc4.js": {
+          "raw": 346194,
+          "gzip": 106943
+        },
+        "/build/assets/jsx-runtime-BZi9cxqW.js": {
+          "raw": 435,
+          "gzip": 303
+        },
+        "/build/assets/rolldown-runtime-WkwZ5CU-.js": {
+          "raw": 599,
+          "gzip": 368
+        }
+      },
+      "inline_js": 0,
+      "js_raw": 349120,
+      "js_gzip": 108322,
+      "external_css_raw": 7308,
+      "html": 1949
+    }
+  },
+  "inertia_ssr": {
+    "idle_rss": {
+      "app": 28999680,
+      "ssr": 81608704
+    },
+    "warm_rss": {
+      "app": 30097408,
+      "ssr": 90636288
+    },
+    "load": {
+      "req_per_s": 14569.5,
+      "p50_ms": 3.32,
+      "p95_ms": 5.79,
+      "checks_passed": 291440,
+      "checks_failed": 0,
+      "peak_rss": {
+        "app": 60424192,
+        "ssr": 239140864
+      }
+    },
+    "feed_in_first_html": true,
+    "browser": {
+      "files": {
+        "/build/assets/Chirps-CFpQL7yB.js": {
+          "raw": 1892,
+          "gzip": 708
+        },
+        "/build/assets/app-QlWn2vc4.js": {
+          "raw": 346194,
+          "gzip": 106943
+        },
+        "/build/assets/jsx-runtime-BZi9cxqW.js": {
+          "raw": 435,
+          "gzip": 303
+        },
+        "/build/assets/rolldown-runtime-WkwZ5CU-.js": {
+          "raw": 599,
+          "gzip": 368
+        }
+      },
+      "inline_js": 0,
+      "js_raw": 349120,
+      "js_gzip": 108322,
+      "external_css_raw": 7308,
+      "html": 2563
+    }
+  }
+}
