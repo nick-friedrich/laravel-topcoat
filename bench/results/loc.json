@@ -46,6 +46,30 @@
       "inertia/tsconfig.json": 19
     }
   },
+  "go": {
+    "total": 500,
+    "files": {
+      "go-templ/main.go": 8,
+      "go-templ/bootstrap/app.go": 39,
+      "go-templ/routes/web.go": 22,
+      "go-templ/handlers/chirps/chirps.go": 36,
+      "go-templ/handlers/sessions/sessions.go": 33,
+      "go-templ/models/user.go": 19,
+      "go-templ/models/chirp.go": 17,
+      "go-templ/database/migrations/migrations.go": 8,
+      "go-templ/database/migrations/0001_01_01_000000_create_users_table.go": 21,
+      "go-templ/database/migrations/0001_01_01_000003_create_chirps_table.go": 13,
+      "go-templ/database/seeders/seeders.go": 34,
+      "go-templ/resources/pages/chirps.templ": 72,
+      "go-templ/resources/pages/props.go": 15,
+      "go-templ/resources/js/islands.ts": 21,
+      "go-templ/resources/js/islands/Composer.svelte": 22,
+      "go-templ/resources/css/app.css": 28,
+      "go-templ/vite.config.ts": 29,
+      "go-templ/package.json": 35,
+      "go-templ/tsconfig.json": 28
+    }
+  },
   "languages": {
     "topcoat": [
       "Rust",
@@ -55,6 +79,14 @@
       "Rust",
       "TypeScript/TSX",
       "HTML template",
+      "CSS",
+      "JSON/config"
+    ],
+    "go": [
+      "Go",
+      "Templ",
+      "TypeScript",
+      "Svelte",
       "CSS",
       "JSON/config"
     ]

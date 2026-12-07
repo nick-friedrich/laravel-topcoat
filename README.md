@@ -17,3 +17,11 @@ Run once: `cargo run -- migrate` and `cargo run -- key:generate`. Then `topcoat 
 [`inertia/`](inertia) is the same Chirper built with Laravel's official Rust starter (Inertia,
 React, TypeScript, Tailwind, Vite). [`bench/`](bench) measures both: JavaScript sent, RAM
 (with and without Node for server rendering), requests per second, build times and lines of code.
+
+## Laravel Go + Templ + Svelte islands
+
+[`go-templ/`](go-templ) is the same Chirper in Laravel for Go: pages are
+[Templ](https://templ.guide) components rendered on the server through
+[laravel-templ](https://github.com/nick-friedrich/laravel-templ), and only the chirp composer is a
+Svelte island. `bench/` measures it next to the other two; the numbers before it was added are in
+`bench/results/before-go/`.

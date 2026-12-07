@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Laravel Rust + Topcoat vs Laravel Rust + Inertia + React: the same Chirper, measured.
+"""The same Chirper three ways, measured: Laravel Rust + Topcoat, Laravel Rust + Inertia + React,
+and Laravel Go + Templ + Svelte islands.
 
     python3 measure.py builds    # clean release builds + incremental dev rebuilds (slow, rotating order)
     python3 measure.py sizes     # binary, assets, node_modules, SSR bundle
@@ -17,9 +18,14 @@ HERE = Path(__file__).resolve().parent
 RESULTS = HERE / "results"
 TOPCOAT = HERE.parent
 INERTIA = HERE.parent / "inertia"
+GO = HERE.parent / "go-templ"
+GO_ENV = {"SERVER_PORT": "8080", "SERVER_HOST": "127.0.0.1", "APP_URL": "http://localhost:8080",
+          "DATABASE_URL": "sqlite:storage/database.sqlite"}
+FEED = {"topcoat": "Laravel now speaks Rust.", "inertia_csr": "Laravel now speaks Rust.",
+        "inertia_ssr": "Laravel now speaks Rust.", "go": "Laravel now speaks Go."}
 COOLDOWN = 60
 
-# Same session driver for both (Laravel's default). The Inertia starter would use the database.
+# Same session driver for all (Laravel's default). The Inertia starter would use the database.
 COMMON_ENV = {"APP_ENV": "production", "APP_DEBUG": "false", "LOG_LEVEL": "warn", "SESSION_DRIVER": "cookie"}
 
 
@@ -47,6 +53,13 @@ def clean_build(app):
             cargo = run(["cargo", "build", "--release"], TOPCOAT, env)
             assets = run(["topcoat", "asset", "bundle", "--release"], TOPCOAT, env)
             return {"cargo": cargo, "frontend": assets, "total": round(cargo + assets, 2)}
+        if app == "go":
+            # A throwaway Go build cache; downloaded modules stay, like cargo's registry.
+            shutil.rmtree(GO / "public/build", ignore_errors=True)
+            templ = run(["go", "tool", "templ", "generate", "--path", "resources/pages"], GO, {"GOCACHE": f"{tmp}/gocache"})
+            go = run(["go", "build", "-o", "chirper-go", "."], GO, {"GOCACHE": f"{tmp}/gocache"})
+            vite = run(["npx", "vp", "build"], GO)
+            return {"go": round(templ + go, 2), "frontend": vite, "total": round(templ + go + vite, 2)}
         shutil.rmtree(INERTIA / "public/build", ignore_errors=True)
         cargo = run(["cargo", "build", "--release"], INERTIA, env)
         vite = run(["npm", "run", "build"], INERTIA)
@@ -55,13 +68,18 @@ def clean_build(app):
 
 def page_edit(app, n):
     """Change the page's subtitle, as a developer would, and rebuild in dev mode."""
-    path = TOPCOAT / "src/web/mod.rs" if app == "topcoat" else INERTIA / "resources/js/pages/Chirps.tsx"
+    path = {"topcoat": TOPCOAT / "src/web/mod.rs", "inertia": INERTIA / "resources/js/pages/Chirps.tsx",
+            "go": GO / "resources/pages/chirps.templ"}[app]
     original = path.read_text()
     path.write_text(original.replace("frontend", f"frontend {n}", 1))
     try:
         if app == "topcoat":
             # What `topcoat dev` does on a save: rebuild the binary (browser code is compiled with it).
             return run(["cargo", "build"], TOPCOAT)
+        if app == "go":
+            # What the starter's dev watcher does on a save: regenerate Templ, rebuild the binary.
+            return round(run(["go", "tool", "templ", "generate", "--path", "resources/pages"], GO)
+                         + run(["go", "build", "-o", "chirper-go", "."], GO), 2)
         # Vite's dev server hot-reloads without a build; a production build is the slowest case.
         return run(["npm", "run", "build"], INERTIA)
     finally:
@@ -69,20 +87,23 @@ def page_edit(app, n):
 
 
 def builds():
-    order = ["topcoat", "inertia", "inertia", "topcoat"]
-    clean = {"topcoat": [], "inertia": []}
+    order = ["topcoat", "inertia", "go", "go", "inertia", "topcoat"]
+    clean = {"topcoat": [], "inertia": [], "go": []}
     for app in order:
         print(f"clean release build: {app}", flush=True)
         clean[app].append(clean_build(app))
         time.sleep(COOLDOWN)
     # Warm the dev builds once, then time page edits.
     run(["cargo", "build"], TOPCOAT)
-    edits = {"topcoat": [], "inertia": []}
-    for i, app in enumerate(["topcoat", "inertia"] * 3):
+    run(["go", "build", "-o", "chirper-go", "."], GO)
+    edits = {"topcoat": [], "inertia": [], "go": []}
+    for i, app in enumerate(["topcoat", "inertia", "go"] * 3):
         print(f"page edit: {app}", flush=True)
         edits[app].append(page_edit(app, i))
         time.sleep(15)
     run(["cargo", "build"], TOPCOAT)  # back to the unedited page
+    run(["go", "tool", "templ", "generate", "--path", "resources/pages"], GO)
+    run(["go", "build", "-o", "chirper-go", "."], GO)
     save("builds", {"clean_release": clean, "page_edit_rebuild_s": edits})
 
 
@@ -118,6 +139,11 @@ def sizes():
             "node_modules": du(INERTIA / "node_modules"),
             "node_binary": Path(os.path.realpath(node)).stat().st_size,
             "node_version": subprocess.run([node, "--version"], capture_output=True, text=True).stdout.strip(),
+        },
+        "go": {
+            "binary": (GO / "chirper-go").stat().st_size, "binary_stripped": stripped_size(GO / "chirper-go"),
+            "public_build": du(GO / "public/build"),
+            "node_modules": du(GO / "node_modules"),
         },
     })
 
@@ -171,12 +197,12 @@ import { check } from 'k6';
 export const options = { vus: 50, duration: '20s' };
 export default function () {
   const r = http.get(__ENV.URL);
-  check(r, { ok: (r) => r.status === 200 && r.body.includes('Laravel now speaks Rust.') });
+  check(r, { ok: (r) => r.status === 200 && r.body.includes(__ENV.FEED) });
 }
 """
 
 
-def load(url, pids):
+def load(url, pids, feed):
     peak = {p: 0 for p in pids}
     stop = threading.Event()
 
@@ -191,7 +217,7 @@ def load(url, pids):
     with tempfile.TemporaryDirectory() as tmp:
         script, summary = Path(tmp) / "load.js", Path(tmp) / "summary.json"
         script.write_text(K6)
-        subprocess.run(["k6", "run", "--quiet", "--summary-export", str(summary), "-e", f"URL={url}", str(script)],
+        subprocess.run(["k6", "run", "--quiet", "--summary-export", str(summary), "-e", f"URL={url}", "-e", f"FEED={feed}", str(script)],
                        check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         data = json.loads(summary.read_text())
     stop.set()
@@ -222,12 +248,12 @@ def measure_config(name, base, procs):
     time.sleep(2)
     idle = {n: rss(p.pid) for n, p in zip(["app", "ssr"], procs)}
     html = fetch(base + "/")
-    first_html_has_feed = b"Laravel now speaks Rust.</p>" in html
+    first_html_has_feed = (FEED[name] + "</p>").encode() in html
     sent = js_sent(base, html)
     for _ in range(200):
         fetch(base + "/")
     warm = {n: rss(p.pid) for n, p in zip(["app", "ssr"], procs)}
-    result = load(base + "/", [p.pid for p in procs])
+    result = load(base + "/", [p.pid for p in procs], FEED[name])
     result["peak_rss"] = {n: result["peak_rss"][p.pid] for n, p in zip(["app", "ssr"], procs)}
     return {"idle_rss": idle, "warm_rss": warm, "load": result,
             "feed_in_first_html": first_html_has_feed, "browser": sent}
@@ -260,6 +286,15 @@ def runtime():
     finally:
         stop(p)
         stop(ssr)
+    time.sleep(COOLDOWN)
+
+    # Back to the seeded feed, so every app serves the same two chirps.
+    run(["go", "run", ".", "migrate:fresh", "--seed"], GO, GO_ENV)
+    p = start([str(GO / "chirper-go"), "serve"], GO, GO_ENV)
+    try:
+        out["go"] = measure_config("go", "http://localhost:8080", [p])
+    finally:
+        stop(p)
     save("runtime", out)
 
 
@@ -289,12 +324,23 @@ def loc():
     inertia_front = [INERTIA / p for p in [
         "resources/js/app.tsx", "resources/js/pages/Chirps.tsx", "resources/js/pages/Error.tsx",
         "resources/views/app.html", "resources/css/app.css", "vite.config.ts", "package.json", "tsconfig.json"]]
+    go = [GO / p for p in [
+        "main.go", "bootstrap/app.go", "routes/web.go", "handlers/chirps/chirps.go", "handlers/sessions/sessions.go",
+        "models/user.go", "models/chirp.go", "database/migrations/migrations.go",
+        "database/migrations/0001_01_01_000000_create_users_table.go",
+        "database/migrations/0001_01_01_000003_create_chirps_table.go", "database/seeders/seeders.go",
+        "resources/pages/chirps.templ", "resources/pages/props.go",
+        "resources/js/islands.ts", "resources/js/islands/Composer.svelte", "resources/css/app.css",
+        "vite.config.ts", "package.json", "tsconfig.json"]]
     t, tp = count(topcoat)
     r, rp = count(inertia_rust)
     f, fp = count(inertia_front)
-    langs = {"topcoat": ["Rust", "CSS"], "inertia": ["Rust", "TypeScript/TSX", "HTML template", "CSS", "JSON/config"]}
+    g, gp = count(go)
+    langs = {"topcoat": ["Rust", "CSS"], "inertia": ["Rust", "TypeScript/TSX", "HTML template", "CSS", "JSON/config"],
+             "go": ["Go", "Templ", "TypeScript", "Svelte", "CSS", "JSON/config"]}
     save("loc", {"topcoat": {"total": t, "files": tp},
                  "inertia": {"total": r + f, "rust": r, "frontend_and_config": f, "files": {**rp, **fp}},
+                 "go": {"total": g, "files": gp},
                  "languages": langs})
 
 

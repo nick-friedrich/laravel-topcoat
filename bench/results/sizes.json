@@ -9,8 +9,14 @@
     "binary_stripped": 27522768,
     "public_build": 376832,
     "ssr_bundle": 32768,
-    "node_modules": 344551424,
-    "node_binary": 132848,
+    "node_modules": 339546112,
+    "node_binary": 33640,
     "node_version": "v26.14.0"
+  },
+  "go": {
+    "binary": 51177618,
+    "binary_stripped": 47757472,
+    "public_build": 61440,
+    "node_modules": 210137088
   }
 }

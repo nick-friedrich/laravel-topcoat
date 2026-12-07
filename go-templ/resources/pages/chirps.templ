@@ -1,0 +1,77 @@
+package pages
+
+import (
+	lt "github.com/nick-friedrich/laravel-templ"
+
+	"app/models"
+)
+
+templ Chirps(user *models.User, chirps []models.Chirp) {
+	@layout("Chirper: Laravel Go + Templ + Svelte") {
+		<main>
+			<h1>Chirper</h1>
+			<p class="sub">Laravel Go backend, Templ pages, one Svelte island.</p>
+			<section class="composer">
+				if user != nil {
+					<form method="post" action={ lt.Route(ctx, "logout") } class="row">
+						@lt.CSRFField(ctx)
+						<span class="who">Logged in as <b>{ user.Name }</b></span>
+						<button type="submit" class="ghost">Log out</button>
+					</form>
+					@composer()
+				} else {
+					<form method="post" action="/login">
+						@lt.CSRFField(ctx)
+						<input type="email" name="email" value={ lt.Old(ctx, "email", "ferris@example.com") }/>
+						<input type="password" name="password" placeholder="Password"/>
+						<div class="row">
+							<span class="error">{ firstOf(lt.Error(ctx, "email"), lt.Error(ctx, "password")) }</span>
+							<button type="submit">Log in</button>
+						</div>
+					</form>
+				}
+			</section>
+			<ul class="feed">
+				for _, chirp := range chirps {
+					<li><b>{ chirp.User.Name }</b><p>{ chirp.Text }</p></li>
+				}
+			</ul>
+		</main>
+	}
+}
+
+// The composer is the page's one island: Svelte takes over this form for the live
+// counter. Until it loads, or without JavaScript, the same form works as plain HTML.
+templ composer() {
+	<div data-island="Composer" data-props={ templ.JSONString(composerProps{
+		Action: string(lt.Route(ctx, "chirps.store")),
+		Token:  lt.CSRFToken(ctx),
+		Text:   lt.Old(ctx, "text"),
+		Error:  lt.Error(ctx, "text"),
+	}) }>
+		<form method="post" action={ lt.Route(ctx, "chirps.store") }>
+			@lt.CSRFField(ctx)
+			<textarea name="text" placeholder="What's happening?">{ lt.Old(ctx, "text") }</textarea>
+			<div class="row">
+				<span class="count">{ len(lt.Old(ctx, "text")) } / 280</span>
+				<span class="error">{ lt.Error(ctx, "text") }</span>
+				<button type="submit">Chirp</button>
+			</div>
+		</form>
+	</div>
+}
+
+templ layout(title string) {
+	<!DOCTYPE html>
+	<html lang="en">
+		<head>
+			<meta charset="utf-8"/>
+			<meta name="viewport" content="width=device-width, initial-scale=1"/>
+			<title>{ title }</title>
+			@lt.Vite(ctx, "resources/css/app.css", "resources/js/islands.ts")
+		</head>
+		<body>
+			{ children... }
+		</body>
+	</html>
+}
