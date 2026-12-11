@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Chirper: Laravel Rust + Datastar</title>
+    <link rel="stylesheet" href="/app.css">
+    <script type="module" src="/js/datastar.js"></script>
+</head>
+<body>
+<main>
+    <h1>Chirper</h1>
+    <p class="sub">Laravel Rust backend, signals and server-sent events with Datastar.</p>
+    <section class="composer">
+        {% if user %}
+            <form method="post" action="/logout" class="row">
+                {{ csrf_field() }}
+                <span class="who">Logged in as <b>{{ user.name }}</b></span>
+                <button type="submit" class="ghost">Log out</button>
+            </form>
+            {% set text = old("text") or "" %}
+            <form method="post" action="/chirps"
+                  data-signals='{"text": {{ text|tojson }}, "error": {{ (error("text") or "")|tojson }}}'
+                  data-on:submit="@post('/chirps', {contentType: 'form'})">
+                {{ csrf_field() }}
+                <textarea name="text" placeholder="What's happening?" data-bind:text>{{ text }}</textarea>
+                <div class="row">
+                    <span class="count" data-class:over="$text.length > 280" data-text="$text.length + ' / 280'">{{ text|length }} / 280</span>
+                    <span class="error" data-text="$error">{{ error("text") or "" }}</span>
+                    <button type="submit" data-attr:disabled="$text.length == 0 || $text.length > 280">Chirp</button>
+                </div>
+            </form>
+        {% else %}
+            <form method="post" action="/login">
+                {{ csrf_field() }}
+                <input type="email" name="email" value="{{ old('email', 'ferris@example.com') }}">
+                <input type="password" name="password" placeholder="Password">
+                <div class="row">
+                    <span class="error">{{ error("email") or error("password") or "" }}</span>
+                    <button type="submit">Log in</button>
+                </div>
+            </form>
+        {% endif %}
+    </section>
+    <ul class="feed" id="feed" data-init="@get('/feed')">
+        {% for chirp in chirps %}{% include "partials.chirp" %}{% endfor %}
+    </ul>
+</main>
+</body>
+</html>

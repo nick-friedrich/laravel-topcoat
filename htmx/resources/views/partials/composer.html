@@ -1,0 +1,15 @@
+{% set text = old("text") or "" %}
+<form method="post" action="/chirps" hx-post="/chirps" hx-target="#composer">
+    {{ csrf_field() }}
+    {# htmx has no client state: a few lines of plain JS keep the counter live #}
+    <textarea name="text" placeholder="What's happening?" required
+        hx-on:input="let n = this.value.length, c = this.form.querySelector('.count');
+                     c.textContent = n + ' / 280'; c.classList.toggle('over', n > 280);
+                     this.form.querySelector('button').disabled = n == 0 || n > 280">{{ text }}</textarea>
+    <div class="row">
+        <span class="count {{ 'over' if text|length > 280 }}">{{ text|length }} / 280</span>
+        <span class="error">{{ error("text") or "" }}</span>
+        {# never disabled in the HTML itself, or the form could not be sent without JavaScript #}
+        <button type="submit">Chirp</button>
+    </div>
+</form>

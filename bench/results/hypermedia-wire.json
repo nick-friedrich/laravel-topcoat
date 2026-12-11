@@ -1,0 +1,46 @@
+{
+  "htmx": {
+    "js_guest": {
+      "files": {
+        "/js/htmx.min.js": 37.5,
+        "/js/hx-sse.min.js": 5.9
+      },
+      "kb": 43.4,
+      "gzip_kb": 15.8
+    },
+    "js_logged_in": {
+      "files": {
+        "/js/htmx.min.js": 37.5,
+        "/js/hx-sse.min.js": 5.9
+      },
+      "kb": 43.4,
+      "gzip_kb": 15.8
+    },
+    "page_html_kb": 1.9,
+    "post_response_bytes": 705,
+    "post_response": "\n<form method=\"post\" action=\"/chirps\" hx-post=\"/chirps\" hx-target=\"#composer\">\n    <input type=\"hidden\" name=\"_token\" value=\"LRbzdALM5qSpVfhSbcF86JxsIy4hUqLqbBkJcKe5\" autocomplete=\"off\">\n    \n    <textarea name=\"text\" placeholder=\"What's happening?\" required\n        hx-on:input=\"let n = this.value.l",
+    "push_event_bytes": 60,
+    "push_event": "data: <li><b>Ferris</b><p>Hello from the wire test</p></li>\n"
+  },
+  "datastar": {
+    "js_guest": {
+      "files": {
+        "/js/datastar.js": 35.7
+      },
+      "kb": 35.7,
+      "gzip_kb": 14.1
+    },
+    "js_logged_in": {
+      "files": {
+        "/js/datastar.js": 35.7
+      },
+      "kb": 35.7,
+      "gzip_kb": 14.1
+    },
+    "page_html_kb": 1.9,
+    "post_response_bytes": 22,
+    "post_response": "{\"text\":\"\",\"error\":\"\"}",
+    "push_event_bytes": 140,
+    "push_event": "event: datastar-patch-elements\ndata: selector #feed\ndata: mode prepend\ndata: elements <li><b>Ferris</b><p>Hello from the wire test</p></li>\n"
+  }
+}

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Chirper: Laravel Rust + htmx</title>
+    <link rel="stylesheet" href="/app.css">
+    <script src="/js/htmx.min.js"></script>
+    <script src="/js/hx-sse.min.js"></script>
+</head>
+<body>
+<main>
+    <h1>Chirper</h1>
+    <p class="sub">Laravel Rust backend, HTML over the wire with htmx.</p>
+    <section class="composer">
+        {% if user %}
+            <form method="post" action="/logout" class="row">
+                {{ csrf_field() }}
+                <span class="who">Logged in as <b>{{ user.name }}</b></span>
+                <button type="submit" class="ghost">Log out</button>
+            </form>
+            <div id="composer">
+                {% include "partials.composer" %}
+            </div>
+        {% else %}
+            <form method="post" action="/login">
+                {{ csrf_field() }}
+                <input type="email" name="email" value="{{ old('email', 'ferris@example.com') }}">
+                <input type="password" name="password" placeholder="Password">
+                <div class="row">
+                    <span class="error">{{ error("email") or error("password") or "" }}</span>
+                    <button type="submit">Log in</button>
+                </div>
+            </form>
+        {% endif %}
+    </section>
+    <ul class="feed" id="feed" hx-sse:connect="/feed" hx-swap="afterbegin">
+        {% for chirp in chirps %}{% include "partials.chirp" %}{% endfor %}
+    </ul>
+</main>
+</body>
+</html>

@@ -1,0 +1,25 @@
+{
+  "htmx": {
+    "files": {
+      "resources/views/chirps.html": 42,
+      "resources/views/partials/chirp.html": 1,
+      "resources/views/partials/composer.html": 13,
+      "src/http/handlers/chirps.rs": 44,
+      "src/models/chirp.rs": 35,
+      "src/routes/web.rs": 16
+    },
+    "total": 151,
+    "own_js_files": 0
+  },
+  "datastar": {
+    "files": {
+      "resources/views/chirps.html": 50,
+      "resources/views/partials/chirp.html": 1,
+      "src/http/handlers/chirps.rs": 43,
+      "src/models/chirp.rs": 35,
+      "src/routes/web.rs": 16
+    },
+    "total": 145,
+    "own_js_files": 0
+  }
+}

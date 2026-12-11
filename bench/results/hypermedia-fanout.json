@@ -1,0 +1,102 @@
+{
+  "htmx": [
+    {
+      "rss_idle_mb": 20.7,
+      "browsers": 1000,
+      "rss_connected_mb": 62.2,
+      "rss_after_push_mb": 67.0,
+      "all_received_ms": 17.5,
+      "median_ms": 15.1
+    },
+    {
+      "rss_idle_mb": 20.8,
+      "browsers": 1000,
+      "rss_connected_mb": 47.5,
+      "rss_after_push_mb": 44.3,
+      "all_received_ms": 13.2,
+      "median_ms": 11.2
+    },
+    {
+      "rss_idle_mb": 20.7,
+      "browsers": 1000,
+      "rss_connected_mb": 62.2,
+      "rss_after_push_mb": 67.0,
+      "all_received_ms": 11.9,
+      "median_ms": 10.7
+    },
+    {
+      "rss_idle_mb": 20.7,
+      "browsers": 5000,
+      "rss_connected_mb": 62.8,
+      "rss_after_push_mb": 91.8,
+      "all_received_ms": 54.6,
+      "median_ms": 39.9
+    },
+    {
+      "rss_idle_mb": 20.7,
+      "browsers": 5000,
+      "rss_connected_mb": 212.6,
+      "rss_after_push_mb": 219.1,
+      "all_received_ms": 49.6,
+      "median_ms": 37.1
+    },
+    {
+      "rss_idle_mb": 20.7,
+      "browsers": 5000,
+      "rss_connected_mb": 212.3,
+      "rss_after_push_mb": 188.0,
+      "all_received_ms": 51.3,
+      "median_ms": 39.2
+    }
+  ],
+  "datastar": [
+    {
+      "rss_idle_mb": 20.8,
+      "browsers": 1000,
+      "rss_connected_mb": 53.8,
+      "rss_after_push_mb": 60.5,
+      "all_received_ms": 15.0,
+      "median_ms": 12.6
+    },
+    {
+      "rss_idle_mb": 20.8,
+      "browsers": 1000,
+      "rss_connected_mb": 62.2,
+      "rss_after_push_mb": 67.0,
+      "all_received_ms": 11.5,
+      "median_ms": 8.8
+    },
+    {
+      "rss_idle_mb": 20.7,
+      "browsers": 1000,
+      "rss_connected_mb": 62.2,
+      "rss_after_push_mb": 67.0,
+      "all_received_ms": 11.7,
+      "median_ms": 9.4
+    },
+    {
+      "rss_idle_mb": 20.7,
+      "browsers": 5000,
+      "rss_connected_mb": 212.5,
+      "rss_after_push_mb": 219.1,
+      "all_received_ms": 53.7,
+      "median_ms": 40.3
+    },
+    {
+      "rss_idle_mb": 20.7,
+      "browsers": 5000,
+      "rss_connected_mb": 212.8,
+      "rss_after_push_mb": 219.4,
+      "all_received_ms": 52.4,
+      "median_ms": 39.1
+    },
+    {
+      "rss_idle_mb": 20.7,
+      "browsers": 5000,
+      "rss_connected_mb": 212.6,
+      "rss_after_push_mb": 219.2,
+      "all_received_ms": 60.9,
+      "median_ms": 51.0
+    }
+  ]
+}

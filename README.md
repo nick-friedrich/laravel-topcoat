@@ -25,3 +25,22 @@ React, TypeScript, Tailwind, Vite). [`bench/`](bench) measures both: JavaScript 
 [laravel-templ](https://github.com/nick-friedrich/laravel-templ), and only the chirp composer is a
 Svelte island. `bench/` measures it next to the other two; the numbers before it was added are in
 `bench/results/before-go/`.
+
+## htmx and Datastar
+
+[`htmx/`](htmx) and [`datastar/`](datastar) are the same Chirper with no frontend build at all:
+MiniJinja templates rendered by Laravel Rust, plus [htmx](https://htmx.org) 4 or
+[Datastar](https://data-star.dev) 1.0 in the browser, and a live feed over server-sent events.
+[`bench/hypermedia.py`](bench/hypermedia.py) measures both:
+
+| | htmx 4 + SSE extension | Datastar 1.0 |
+|---|---|---|
+| JavaScript sent (logged in) | 43.4 KB (15.8 gzipped) | 35.7 KB (14.1 gzipped) |
+| Response to a chirp post | 705 B of HTML | 22 B of JSON |
+| One live update | 60 B | 140 B |
+| Lines written (templates + Rust) | 151 | 145 |
+| 1,000 open feeds | 62 MB RAM, all delivered in 12–18 ms | same |
+| 5,000 open feeds | 213 MB RAM, all delivered in 50–61 ms | same |
+
+For comparison, the Inertia + React version sends 349 KB (108 gzipped).
+
